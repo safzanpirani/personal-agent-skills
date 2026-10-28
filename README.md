@@ -38,6 +38,7 @@ installations carry runtime-specific guidance.
 
 ## Skills
 
+- `transcript-audit`: mine agent transcripts for recurring corrections, tool failures and instruction conflicts, with a read-only OMP scanner, project exclusions, timestamp filtering, call-ID deduplication and private evidence locators.
 - `agent-controller-review` — audit and harden long-lived subprocess controllers across JSON-RPC transport, lifecycle races, process-tree shutdown, private persistence, live steering, provider adapters, and terminal event synchronization.
 - `astcomp`: deobfuscates JavaScript with a bundled Bun CLI, a no-exec mode, a container path for untrusted decoders, behavioral checks, and optional scope-aware renaming.
 - `bro` — restate the previous answer in plain language without jargon; user-invoked only.

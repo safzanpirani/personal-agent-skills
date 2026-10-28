@@ -38,3 +38,4 @@ thermo-nuclear-code-quality-review
 write-a-prd
 write-a-skill
 writing-unslop
+transcript-audit
