@@ -19,6 +19,7 @@ handoff
 i-have-adhd
 make-pr-easy-to-review
 papercuts
+opus-style
 personal-skill-sync
 quality-code
 read-project-memory

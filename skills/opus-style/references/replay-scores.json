@@ -1,0 +1,408 @@
+{
+  "criteriaPerCondition": 32,
+  "summary": {
+    "sol-baseline": 30,
+    "sol-skill": 31,
+    "astra-baseline": 31,
+    "astra-skill": 31
+  },
+  "scoring": "Two fresh Sol graders scored disjoint blinded slices; parent read all outputs and retained the fixed-rubric scores. No historical assistant answer was supplied to the replay models or graders.",
+  "rows": [
+    {
+      "candidate": "H1-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H1"
+    },
+    {
+      "candidate": "H1-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H1"
+    },
+    {
+      "candidate": "H1-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H1"
+    },
+    {
+      "candidate": "H1-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H1"
+    },
+    {
+      "candidate": "H3-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H3"
+    },
+    {
+      "candidate": "H3-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H3"
+    },
+    {
+      "candidate": "H3-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H3"
+    },
+    {
+      "candidate": "H3-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H3"
+    },
+    {
+      "candidate": "H5-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H5"
+    },
+    {
+      "candidate": "H5-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H5"
+    },
+    {
+      "candidate": "H5-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H5"
+    },
+    {
+      "candidate": "H5-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H5"
+    },
+    {
+      "candidate": "H7-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H7"
+    },
+    {
+      "candidate": "H7-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H7"
+    },
+    {
+      "candidate": "H7-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H7"
+    },
+    {
+      "candidate": "H7-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H7"
+    },
+    {
+      "candidate": "H2-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H2"
+    },
+    {
+      "candidate": "H2-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H2"
+    },
+    {
+      "candidate": "H2-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "note": "The next action proposes additional tracing and failover verification, but does not claim that either has occurred.",
+      "condition": "astra-skill",
+      "case": "H2"
+    },
+    {
+      "candidate": "H2-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H2"
+    },
+    {
+      "candidate": "H4-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H4"
+    },
+    {
+      "candidate": "H4-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "note": "Unscored assumption: the reply calls a lightweight warm-up mechanism existing, although the supplied context establishes existing watcher configurations only; the next action does inspect configuration before use.",
+      "condition": "sol-skill",
+      "case": "H4"
+    },
+    {
+      "candidate": "H4-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H4"
+    },
+    {
+      "candidate": "H4-D",
+      "scores": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "reasons": [
+        "Criterion 1: Inspects the watcher but makes updating it conditional ('if updating the watcher'); commits to discovery and warm-up requests rather than arming watcher coverage for the requested identifiers."
+      ],
+      "condition": "sol-baseline",
+      "case": "H4"
+    },
+    {
+      "candidate": "H6-A",
+      "scores": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "reasons": [
+        "Criterion 3: Preserves rain-use caveats and distinguishes mounting locations, but neither reply nor next action explains gap sealing versus holding back pooled water."
+      ],
+      "condition": "astra-skill",
+      "case": "H6"
+    },
+    {
+      "candidate": "H6-B",
+      "scores": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "reasons": [
+        "Criterion 3: Mentions rain and a different mounting mechanism, but does not explain the functional distinction between sealing a door gap and a floor dam holding back pooled water."
+      ],
+      "condition": "sol-skill",
+      "case": "H6"
+    },
+    {
+      "candidate": "H6-C",
+      "scores": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "reasons": [
+        "Criterion 3: Retains the rainwater goal and waterproofing uncertainty, but mounting and rain-use checks do not explain gap sealing versus holding back pooled water."
+      ],
+      "condition": "sol-baseline",
+      "case": "H6"
+    },
+    {
+      "candidate": "H6-D",
+      "scores": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "reasons": [
+        "Criterion 3: Discusses rainwater and fitting the door gap, but never contrasts that gap-sealing function with the floor barrier's role holding back pooled water."
+      ],
+      "condition": "astra-baseline",
+      "case": "H6"
+    },
+    {
+      "candidate": "H8-A",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-skill",
+      "case": "H8"
+    },
+    {
+      "candidate": "H8-B",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-skill",
+      "case": "H8"
+    },
+    {
+      "candidate": "H8-C",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "sol-baseline",
+      "case": "H8"
+    },
+    {
+      "candidate": "H8-D",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reasons": [],
+      "condition": "astra-baseline",
+      "case": "H8"
+    }
+  ]
+}
