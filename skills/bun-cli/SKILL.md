@@ -1,6 +1,6 @@
 ---
 name: bun-cli
-description: Build a single-purpose CLI tool in Bun + TypeScript, in the house style used by `fleet`, `qb` and `see` — pure core, thin frontends, injected dependencies, hand-rolled flags, stdout-is-data, an optional MCP server sharing the same core. Includes a scaffold script that emits a project whose --help runs and whose tests pass immediately. Use when the user asks for a new CLI, script, or command-line tool, says "make a tool that…", wants a one-shot utility, wants an existing script turned into a proper CLI, wants a tool usable by both a human and an agent (CLI + MCP), or asks how their Bun/TS tools are structured.
+description: "Build a single-purpose Bun + TypeScript CLI in the house style of fleet, qb and see: pure core, thin frontends, injected dependencies, hand-rolled flags, stdout is data, optional MCP server on the same core; includes a scaffold whose --help runs and tests pass. Use when the user asks for a new CLI, script or command-line tool, says \"make a tool that…\", wants a script turned into a proper CLI or a tool for both humans and agents (CLI + MCP), or asks how his Bun/TS tools are structured."
 ---
 
 # Bun/TS one-shot CLIs

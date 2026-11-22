@@ -1,6 +1,6 @@
 ---
 name: solve-codex-auto
-description: Hand a hard, stuck, or context-heavy task to a live-steerable Codex Rudder session so Codex investigates and implements the fix autonomously on the current workspace, using a fresh thread by default or deliberately resuming/forking a discovered thread when continuity matters. Runs on Codex's separate quota instead of the Claude budget. Use when the user invokes `$solve-codex-auto [task]`, says "hand this to codex" / "let codex take it" / "I'm stuck, use codex", when a bug or feature has resisted a couple of attempts, or when Claude usage limits are a concern and autonomous fix work should be routed off the Claude quota. For fresh-eyes review of an existing diff use `review-codex-auto`; for a one-shot prompt without execution use `review-codex`.
+description: "Hand a hard, stuck or context-heavy task to a live-steerable Codex Ruddr session that investigates and implements the fix autonomously on the current workspace (fresh thread by default, resume or fork when continuity matters), on Codex's quota instead of Claude's. Use for `$solve-codex-auto [task]`, \"hand this to codex\", \"let codex take it\", \"I'm stuck, use codex\", a bug that resisted a couple of attempts, or Claude limits running low. Fresh-eyes diff review: review-codex-auto; one-shot prompt without execution: review-codex."
 metadata:
   short-description: Delegate work to a live-steerable Codex
 ---

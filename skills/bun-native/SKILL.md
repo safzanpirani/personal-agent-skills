@@ -1,6 +1,6 @@
 ---
 name: bun-native
-description: Bun 1.4+ native API reference so agents stop adding dependencies Bun already replaces. Use BEFORE adding any dependency to a Bun project, and when a task involves image processing (sharp/jimp), browser automation (puppeteer/playwright), markdown (marked/remark), cron (node-cron), PTY (node-pty), JSON5/JSONC/TOML/XML parsing, tarballs, ANSI string width/wrap, string slicing, compression, CPU/heap profiling, a REPL, parallel scripts/tests, or fetch proxying/compression in a Bun runtime. Also use when auditing a Bun project's package.json for removable deps.
+description: Bun 1.4.x native API reference (through 1.4.4) so agents stop adding dependencies Bun already replaces. Use BEFORE adding any dependency to a Bun project, when auditing package.json for removable deps or upgrading within 1.4.x, and for type checking (tsc/tsgo → `bun check`), formatting (prettier/biome → `bun fmt`), images (sharp), browser automation (puppeteer/playwright), markdown, cron, PTY, JSON5/TOML/XML, tar, ANSI width, globbing, HTTP/2, SQL/SQLite, profiling, compiled executables.
 ---
 
 # Bun 1.4 Native APIs — don't add a dependency Bun already ships
