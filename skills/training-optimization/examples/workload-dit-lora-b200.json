@@ -1,0 +1,21 @@
+{
+  "name": "DiT 8B frozen-base LoRA (1024px, 68 imgs across 6 aspect buckets, 30 epochs)",
+  "mode": "frozen_lora",
+  "grad_checkpointing": false,
+  "active_params_b": 8.0,
+  "batch_size": 1,
+  "seq_len": 4352,
+  "attn_layers": 28,
+  "attn_heads": 24,
+  "head_dim": 128,
+  "hidden_dim": 3072,
+  "practical_mfu": 0.50,
+  "practical_bw_eff": 0.75,
+  "fp8_linear_fraction": 0.80,
+  "total_samples": 68,
+  "batches_per_epoch": 68,
+  "total_steps": 2040,
+  "setup_sec": 75.0,
+  "measured_s_it": {"B200": 0.3076},
+  "gpus": ["H100", "H200", "B200"]
+}

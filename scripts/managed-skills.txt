@@ -17,9 +17,10 @@ grill-with-docs
 hallmark
 handoff
 i-have-adhd
+kernel-optimization
 make-pr-easy-to-review
-papercuts
 opus-style
+papercuts
 personal-skill-sync
 quality-code
 read-project-memory
@@ -36,7 +37,8 @@ solve-codex-herdr
 sxs
 tandem-loop
 thermo-nuclear-code-quality-review
+training-optimization
+transcript-audit
 write-a-prd
 write-a-skill
 writing-unslop
-transcript-audit

@@ -75,6 +75,8 @@ installations carry runtime-specific guidance.
 
 The four `review-*-auto` and `solve-*-auto` skills rely on [Rudder](http://github.com/safzanpirani/rudder) for live steering and session management. Their direct Codex or Claude CLI paths provide non-steerable fallbacks when Rudder is unavailable.
 
+- `kernel-optimization` — hill-climb real CUDA, PTX, HIP, and Triton GPU kernels against measured HBM/Tensor Core ceilings, SM wave efficiency, and zero-bank-conflict smem; ships `gpu_roofline.py` and `stage_diff.py`.
+- `training-optimization` — hill-climb PyTorch, `torch.compile`, LoRA, and DiT training step throughput (roofline ceilings, graph-break audits, native SDPA/GQA, FP8 `_scaled_mm`, fail-closed launchers); ships `ceiling.py`, `audit_compile.py`, and `bench_ledger.py`.
 - `write-a-prd` — turn a client brief into a local `issues/prd.md` product requirements document.
 - `fix-merge-conflicts` — resolve merge conflicts non-interactively, validate build and tests, and finalize conflict resolution.
 - `grill-with-docs` — grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates documentation inline.
