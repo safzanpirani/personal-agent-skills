@@ -103,8 +103,9 @@ balanced), `Bun.wrapAnsi()` (ANSI-aware wrapping). Build `cells`/`truncate`/`pad
 on top of these; the rules below still explain *why* each exists and remain the
 spec for older runtimes. `Bun.markdown.ansi(src)` renders markdown straight to
 styled terminal output (headings, tables, syntax-highlighted code) — reach for it
-before writing a bespoke markdown renderer for help text or LLM output. See the
-`bun-native` skill for the full 1.4 surface.
+before writing a bespoke markdown renderer for help text or LLM output. A
+before/after view paints the segments of `Bun.diff.lines()`/`words()` (Bun 1.5)
+instead of adding the `diff` package. See the `bun-native` skill for the full surface.
 
 - **Measure in cells, never `.length`.** `.length` counts UTF-16 units, so CJK
   reads as 1 (renders as 2) and emoji as 2 (renders as 2, but a ZWJ family is

@@ -7,11 +7,23 @@ description: "Build a single-purpose Bun + TypeScript CLI in the house style of 
 
 ## Prefer Bun's native APIs
 
-**Before adding any dependency, read the `bun-native` skill** — the full Bun 1.4
+**Before adding any dependency, read the `bun-native` skill** — the full Bun 1.5
 dependency→built-in map (images, headless browser, markdown, cron, PTY,
-JSON5/JSONC/TOML/XML, archives, ANSI string utils, compression, profiling), with
-platform caveats verified against the docs. Target current stable Bun; pin both
-`packageManager` and `@types/bun` to the runtime version.
+JSON5/JSONC/TOML/XML, tar and zip, diffs, ANSI string utils, compression, profiling),
+with platform caveats verified against the docs. Target Bun ≥1.5 (`bun upgrade`); pin both
+`packageManager` and `@types/bun` to the runtime version (`@types/bun` can lag a
+release by a day or two; pin the newest published one).
+
+Type check with `bun check --no-script`, not `tsc` or `tsrs`: it reports TypeScript 7.1's
+errors, needs no devDependency, and takes ~20-60 ms on these CLIs. Lint with
+`bun lint --no-script` (ESLint/oxlint rules built in; no eslint devDependency). Format with
+`bun fmt` (Prettier-compatible, reads an existing `.prettierrc`): `bun fmt --check --no-script`
+in CI, `bun lint --staged --fix && bun fmt --staged` in a pre-commit hook. Use `--no-script`
+everywhere: plain `bun check`/`lint`/`fmt` run the package's own script of that name, and
+`bun --check <file>` type-checks and then runs the file. In agent shells (`AGENT=1`/`CLAUDECODE=1`,
+set by omp and Claude Code) `bun check` and `bun lint` print XML blocks even when piped; prefix
+`env -u AGENT -u CLAUDECODE` for human-style lines. Keep `typescript` pinned to
+`bun -p process.versions.typescript` for editors; the scaffold does this.
 
 The ones that come up most in CLI work:
 
@@ -20,7 +32,8 @@ The ones that come up most in CLI work:
   programs, `Bun.spawn(cmd, { terminal })` attaches a PTY (POSIX only) — no node-pty.
 - `Bun.JSON5` / `Bun.JSONC` / `Bun.TOML` for config files users hand-edit —
   comments and trailing commas stop being parse errors, at zero deps.
-- `Bun.Archive` for tarballs, `CompressionStream` for gzip/brotli/zstd.
+- `Bun.Archive` for tarballs and zip files, `CompressionStream` for gzip/brotli/zstd,
+  `Bun.diff` for unified diffs and patch application.
 - `Bun.Image` instead of sharp; `Bun.WebView` (experimental; zero-dep on macOS
   only) instead of Puppeteer for screenshot/scrape verbs.
 - `Bun.cron` when the tool grows a "run this on a schedule" verb — the OS-level
@@ -34,8 +47,15 @@ Tooling that replaces dev-dependencies too: `bun repl` for API poking,
 `bun --cpu-prof-md` / `--heap-prof-md` for profiling (Markdown reports an agent
 can read directly), `bun test --changed` while iterating, `test(..., {retry: N})`
 for a flaky integration test, `bun run --parallel` instead of concurrently, and
-`bun build --compile --asset <dir>` to embed data files in the shipped binary
-(readable via `node:fs` under `/$bunfs/`).
+`--asset <dir>` to embed data files in the shipped binary (readable via `node:fs`
+under `/$bunfs/`).
+
+**Binaries.** `bun compile src/cli.ts` (1.5, experimental) compiles ahead of time to
+machine code: about 55 MB on macOS arm64 versus 139 MB from `bun build --compile`, no JIT
+warm-up, and type errors fail the build. It builds for the host platform only, so
+`build:linux*` stay on `bun build --compile --target=…`. omp shells export
+`BUN_OPTIONS=--preload=…`, which an AOT binary refuses (`--preload can't be used with this
+executable`): run it as `env -u BUN_OPTIONS dist/<name>`.
 
 ## Scaffold first
 
@@ -47,7 +67,10 @@ cd <name> && bun install && bun run check
 Emits `package.json`, the house `tsconfig.json`, `src/core.ts`, `src/cli.ts`, a test file;
 `src/config.ts` + an example config with `--config`; `src/mcp.ts` with `--mcp`. It runs and
 passes before you edit anything — start from it rather than assembling a project by hand.
-`bun link` puts the name on PATH; `bun run build:local` makes a standalone binary.
+`bun run check` is `bun check --no-script`, `bun lint --no-script`, `bun fmt --check --no-script`
+and `bun test`; `bun fmt` formats in place. The scaffold formats its own output, so a fresh
+project is clean. It needs Bun ≥1.5 and says so. `bun link` puts the name on PATH;
+`bun run build:local` makes a native binary with `bun compile`.
 
 ## The shape
 

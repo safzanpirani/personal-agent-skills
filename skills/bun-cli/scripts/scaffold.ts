@@ -21,6 +21,10 @@ if (!name || !/^[a-z][a-z0-9-]*$/.test(name)) {
   console.error("usage: bun run scaffold.ts <lowercase-name> [--dir path] [--config] [--mcp] [--desc \"one line\"]");
   process.exit(1);
 }
+if (!Bun.semver.satisfies(Bun.version, ">=1.5.0")) {
+  console.error(`scaffold needs Bun >=1.5 (bun lint, bun compile); this is ${Bun.version}. Run: bun upgrade`);
+  process.exit(1);
+}
 const dir = resolve(dirFlag ?? name);
 if (existsSync(dir) && (!statSync(dir).isDirectory() || readdirSync(dir).length > 0)) {
   console.error(`refusing to overwrite non-empty ${dir}`);
@@ -28,17 +32,23 @@ if (existsSync(dir) && (!statSync(dir).isDirectory() || readdirSync(dir).length 
 }
 
 const pkg = {
-  name, version: "0.1.0", description: desc, type: "module",
+  name, version: "0.1.0", description: desc, type: "module", packageManager: `bun@${Bun.version}`,
   bin: withMcp ? { [name]: "./src/cli.ts", [`${name}-mcp`]: "./src/mcp.ts" } : { [name]: "./src/cli.ts" },
   scripts: {
     [name]: "bun run src/cli.ts",
     ...(withMcp ? { mcp: "bun run src/mcp.ts" } : {}),
-    test: "bun test", typecheck: "tsc --noEmit", check: "bun run typecheck && bun test",
-    "build:local": `bun build --compile src/cli.ts --outfile dist/${name}`,
+    // `--no-script` everywhere: `bun check`/`bun lint`/`bun fmt` otherwise run the package's own
+    // script of that name, and the `fmt` script below would call itself forever.
+    test: "bun test", typecheck: "bun check --no-script", lint: "bun lint --no-script", fmt: "bun fmt --no-script",
+    check: "bun run typecheck && bun run lint && bun fmt --check --no-script && bun test",
+    // `bun compile` is AOT machine code for the host only; cross-compiles stay on the JIT build.
+    "build:local": `bun compile src/cli.ts --outfile dist/${name}`,
     "build:linux": `bun build --compile --target=bun-linux-x64 src/cli.ts --outfile dist/${name}-linux-x64`,
     "build:linux-arm64": `bun build --compile --target=bun-linux-arm64 src/cli.ts --outfile dist/${name}-linux-arm64`,
   },
-  devDependencies: { "@types/bun": "latest", typescript: "^5" },
+  // Pinned to the running Bun and to the TypeScript version `bun check` implements, so editors
+  // report the same errors. If @types/bun has not published this Bun version yet, pin the newest one.
+  devDependencies: { "@types/bun": Bun.version, typescript: process.versions.typescript },
   ...(withMcp ? { dependencies: { "@modelcontextprotocol/sdk": "^1.29.0", zod: "^4.4.3" } } : {}),
 };
 
@@ -257,7 +267,9 @@ Data goes to stdout, diagnostics to stderr, so \u0060__NAME__ x > out.txt\u0060 
 ## Development
 
 \u0060\u0060\u0060bash
-bun run check     # typecheck + tests
+bun fmt           # format in place
+bun run check     # typecheck + lint + format check + tests
+bun run build:local   # native binary in dist/ (AOT)
 \u0060\u0060\u0060
 
 \u0060core.ts\u0060 holds the actions and never prints; \u0060cli.ts\u0060 is a thin frontend over it.
@@ -397,6 +409,14 @@ if (withConfig) {
 }
 chmodSync(join(dir, "src/cli.ts"), 0o755);
 if (withMcp) chmodSync(join(dir, "src/mcp.ts"), 0o755);
+
+// Templates and JSON.stringify output follow no formatter; normalize them with the same
+// `bun fmt` (and any inherited Prettier/bunfig config) that `bun run check` enforces.
+const fmt = Bun.spawnSync([process.execPath, "fmt", "--no-script", "."], { cwd: dir, stdout: "ignore", stderr: "pipe" });
+if (!fmt.success) {
+  console.error(`bun fmt failed in ${dir}: ${fmt.stderr.toString().trim()}`);
+  process.exit(1);
+}
 
 console.log(`scaffolded ${name} in ${dir}`);
 if (withConfig) console.log(`  cp ${name}.config.example.json ~/.config/${name}/config.json`);

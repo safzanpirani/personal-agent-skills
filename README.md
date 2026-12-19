@@ -45,7 +45,7 @@ installations carry runtime-specific guidance.
 - `bro` — restate the previous answer in plain language without jargon; user-invoked only.
 - `bun-cli` — build a single-purpose CLI in Bun + TypeScript (pure core, thin frontends, hand-rolled flags, optional MCP server sharing the same core); ships a scaffold script.
 - `bun-tui` — make a CLI's terminal output look designed: an escalation ladder from styled lines to live redraw to a fullscreen OpenTUI app, a Theme resolved once from the environment, pure snapshot-testable renderers, and the cell-width/ANSI/degradation rules; ships a scaffold for `render.ts` + `theme.ts` + tests. Pairs with `bun-cli`; defers to the upstream [`opentui`](https://github.com/anomalyco/opentui) skill for OpenTUI APIs.
-- `bun-native` — Bun 1.4+ native API reference that replaces common dependencies (image processing, browser automation, markdown, cron, PTY, config parsing, compression, profiling); read before adding a dependency to a Bun project.
+- `bun-native` — Bun 1.5 native API and toolchain reference that replaces common dependencies (tsc, ESLint, Prettier, Vitest, pkg, tsup, sharp, Puppeteer, markdown, cron, PTY, config parsing, zip, diffs, compression, profiling); read before adding a dependency to a Bun project.
 - `chrome-cdp` — interact with an explicitly approved local Chrome session through Chrome DevTools Protocol.
 - `code-refactor-review` — review diffs for reuse, composition, codebase consistency, and slop.
 - `deslop` — clean AI-generated code slop from branch diffs while preserving behavior.
