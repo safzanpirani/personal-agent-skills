@@ -65,7 +65,7 @@ bun compile ./cli.ts      # AOT native executable (experimental); type errors fa
 
 - **Same-named script wins.** `bun check`, `bun lint`, `bun fmt` and `bun compile` run a package.json script, file or binary of that name when one exists. In tools, CI and projects you don't control, pass `--no-script`.
 - **Agent shells get XML.** With `AGENT=1`, `CLAUDECODE=1` or `REPL_ID=1` set (omp and Claude Code set them), `bun check` and `bun lint` print `<error file= line= code=>` / `<warning … rule=>` blocks even when piped. For tsc/ESLint-style lines: `env -u AGENT -u CLAUDECODE -u REPL_ID bun check --no-pretty`.
-- **omp's `BUN_OPTIONS` breaks AOT binaries.** omp shells export `BUN_OPTIONS=--preload=…`; an executable from `bun compile` then exits with `--preload can't be used with this executable`. Run it as `env -u BUN_OPTIONS ./app`.
+- **omp's `BUN_OPTIONS` breaks AOT binaries and `bun upgrade`.** omp shells export `BUN_OPTIONS=--preload=…`; an executable from `bun compile` then exits with `--preload can't be used with this executable`, and `bun upgrade` says it "does not take package names". Run them as `env -u BUN_OPTIONS ./app` / `env -u BUN_OPTIONS bun upgrade`.
 - **No `bun check --watch`.** Use `bun --watch --check file.ts` or `bun test --watch --check`.
 - **`bun format` is not `bun fmt`**: it runs your `format` script.
 
